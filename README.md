@@ -1,61 +1,74 @@
 # System Status Monitor
 
-A real-time system monitoring plugin for Pelican Panel. Display CPU, memory, disk usage, and server uptime.
+Real-time health of your **panel and every node**, right in the Pelican admin panel.
+CPU, memory, swap, disk, load and uptime at a glance, refreshed every 10 seconds, **without running a single shell command**.
 
 ## Features
 
-- **CPU** - Usage percentage with model and cores
-- **Memory** - RAM and Swap with progress bars
-- **Disk** - Space used, total, and free
-- **Load Average** - System load (1, 5, 15 min)
-- **Uptime** - Server uptime and last reboot
-- **System Info** - OS, PHP, Hostname, Processes
-- **Nodes** - CPU, RAM, Swap, Disk, Load and online status of every node (via Wings)
+- **Panel host metrics**, read straight from `/proc` and `/sys`:
+  - **CPU**: live usage (sampled from `/proc/stat`), model and core count.
+  - **Memory & Swap**: used / total with progress bars.
+  - **Disk**: used, free and total space.
+  - **Load average**: 1, 5 and 15 minutes.
+  - **Uptime**: time since boot and date of the last reboot.
+  - **System info**: OS, PHP version, hostname, running processes.
+- **Every node, through Wings**: CPU, RAM, swap, disk, load and online / offline status for each node, even when Wings runs on other machines than the panel.
+- **Docker aware**: inside a container, memory comes from the cgroup limit (v1 and v2) instead of the host total, so readings stay correct.
+- **Color-coded** thresholds: green, yellow, red.
+- **Auto-refresh** every 10 seconds, no page reload.
+- **18 languages**: English, French, German, Spanish, Italian, Portuguese, Dutch, Polish, Russian, Turkish, Swedish, Norwegian, Danish, Finnish, Arabic, Japanese, Korean, Chinese.
 
-## What's Included
+## What's included
 
-- Admin dashboard page with full metrics
-- Quick widget summary (CPU, Memory, Disk) for the panel **and** every node
-- Auto-refresh every 10 seconds
-- Docker aware: reads `/proc` and cgroup limits instead of parsing `free`
-- Color-coded status (Green / Yellow / Red)
-- Responsive design
-- English & French translations
+| Where | What you get |
+|---|---|
+| **Admin dashboard** | A full-width widget: CPU, memory and disk of the panel, plus a compact card for each node |
+| **Admin → System Status** | The full dashboard: every metric above, system info and detailed node cards |
 
 ## Installation
 
-1. Extract to `plugins/system-status-monitor`
-2. Go to Admin Panel → Plugins → Import
-3. Enable the plugin
-4. Access via Admin Panel → System Status
+**From the Hub (recommended):** click **Install to Panel** on this page, or download the zip.
 
-## Usage
+**Manually:**
+1. Admin → **Plugins** → **Import**, then upload the zip.
+2. Click **Install**.
+3. Open **Admin → System Status**, or look at the widget on the admin dashboard.
 
-The plugin provides:
-
-- **Dashboard Widget** - Quick 3-line summary (CPU, Memory, Disk)
-- **Admin Page** - Full system dashboard with detailed metrics
-
-## Technical Details
-
-- **Framework**: Filament PHP v4.x
-- **Panel Version**: Pelican ^1.0.0-beta30
-- **Author**: X_olli
-- **License**: MIT
+Updates are delivered through the Hub.
 
 ## Requirements
 
-- Linux server (including Docker)
-- PHP 8.1+
-- No external commands are executed: metrics are read from `/proc` and cgroups
-- Node stats require the `viewList node` permission (root admins always have it)
+- Pelican Panel **1.0.0-beta30** or newer.
+- A **Linux** panel host (bare metal, VM or Docker).
+- `/proc` readable by the PHP user (it is by default).
+- For node stats: Wings reachable from the panel, as for normal server management.
+
+## Permissions
+
+- The page and widget live in the **admin panel**, so only admins see them.
+- **Node stats** need the `viewList node` permission. Root admins always have it; other admin roles only see the panel host.
+
+## Security & privacy
+
+- **No `exec`, `shell_exec` or external binaries**: everything comes from `/proc`, `/sys`, native PHP functions and the Wings API already used by Pelican.
+- Nothing is stored, nothing is sent anywhere: metrics are read when the page refreshes and shown to you only.
 
 ## Troubleshooting
 
 **"Unable to load system information"**
-- Verify it's a Linux server
-- Make sure `/proc` is readable by the PHP user
+- Make sure the panel runs on Linux.
+- Check that the PHP user can read `/proc` (some hardened hosts mount it with `hidepid`).
+
+**A node shows as offline or empty**
+- Wings is unreachable from the panel: check that the node is green on **Admin → Nodes**.
+
+**Memory looks wrong in Docker**
+- Update to the latest version: memory is read from the container's cgroup limit.
+
+## Support
+
+Bug or idea? Open an issue on [GitHub](https://github.com/olligatorugef/pelican_plugins/issues) or join the [Pelican Discord](https://discord.gg/pelican-panel).
 
 ---
 
-Need help? Join the [Pelican Discord](https://discord.gg/pelican-panel)
+Made by **X_olli** · MIT License
