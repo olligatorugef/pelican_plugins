@@ -53,8 +53,12 @@ Updates are delivered through the Hub.
 
 ## Permissions
 
-- The page and widget live in the **admin panel**, so only admins see them.
-- **Node stats** need the `viewList node` permission. Root admins always have it; other admin roles only see the panel host.
+- The plugin adds a **System Status Monitor** group in **Admin → Roles** with `view systemStatus`: it shows the page and the dashboard widget. Root admins always have it.
+- **Node stats** also need the panel's `viewList node` permission; without it only the panel host is shown.
+
+## Pelican MCP
+
+With the [Pelican MCP](https://github.com/olligatorugef/pelican_mcp) plugin installed, AI assistants also get `system_status`: the panel host and every node, with the same permissions (scope `admin:read`).
 
 ## Security & privacy
 

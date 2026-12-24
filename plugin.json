@@ -2,7 +2,7 @@
     "id": "system-status-monitor",
     "name": "System Status Monitor",
     "author": "X_olli",
-    "version": "1.4.4",
+    "version": "1.5.0",
     "description": "Real-time CPU, memory, swap, disk, load and uptime of your panel and every node, refreshed every 10 seconds, without running any shell command.",
     "category": "plugin",
     "url": "https://github.com/olligatorugef/pelican_plugins/tree/system-status-monitor",

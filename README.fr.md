@@ -53,8 +53,12 @@ Les mises à jour arrivent par le Hub.
 
 ## Permissions
 
-- La page et le widget sont dans le **panel d'administration** : seuls les admins les voient.
-- **Les stats des nodes** demandent la permission `viewList node`. Les admins root l'ont toujours ; les autres rôles admin ne voient que la machine du panel.
+- Le plugin ajoute un groupe **System Status Monitor** dans **Admin → Rôles** avec `view systemStatus` : il affiche la page et le widget du tableau de bord. Les admins root l'ont toujours.
+- **Les stats des nodes** demandent aussi la permission `viewList node` du panel ; sans elle, seule la machine du panel est affichée.
+
+## Pelican MCP
+
+Avec le plugin [Pelican MCP](https://github.com/olligatorugef/pelican_mcp), les assistants IA reçoivent aussi `system_status` : la machine du panel et chaque node, avec les mêmes permissions (scope `admin:read`).
 
 ## Sécurité et vie privée
 

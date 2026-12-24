@@ -5,6 +5,7 @@ namespace Xolli\SystemStatusMonitor\Filament\Admin\Pages;
 use Filament\Pages\Page;
 use Xolli\SystemStatusMonitor\Services\NodeStatsService;
 use Xolli\SystemStatusMonitor\Services\SystemInfoService;
+use Xolli\SystemStatusMonitor\Support\Permissions;
 
 class SystemStatus extends Page
 {
@@ -21,6 +22,11 @@ class SystemStatus extends Page
     public array $nodes = [];
 
     public string $nodesError = '';
+
+    public static function canAccess(): bool
+    {
+        return Permissions::canView(auth()->user());
+    }
 
     public function mount(): void
     {
@@ -49,9 +55,7 @@ class SystemStatus extends Page
 
     public static function canViewNodes(): bool
     {
-        $user = auth()->user();
-
-        return $user !== null && $user->can('viewList node');
+        return Permissions::canViewNodes(auth()->user());
     }
 
     public static function getNavigationIcon(): ?string
