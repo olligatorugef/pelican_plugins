@@ -1,7 +1,15 @@
 # System Status Monitor
 
+![System Status Monitor](https://raw.githubusercontent.com/olligatorugef/pelican_plugins/system-status-monitor/docs/cover.png)
+
+🇫🇷 [Lire en français](https://github.com/olligatorugef/pelican_plugins/blob/system-status-monitor/README.fr.md)
+
 Real-time health of your **panel and every node**, right in the Pelican admin panel.
 CPU, memory, swap, disk, load and uptime at a glance, refreshed every 10 seconds, **without running a single shell command**.
+
+![The full dashboard](https://raw.githubusercontent.com/olligatorugef/pelican_plugins/system-status-monitor/docs/screen-1.png)
+
+![The admin dashboard widget](https://raw.githubusercontent.com/olligatorugef/pelican_plugins/system-status-monitor/docs/screen-2.png)
 
 ## Features
 
